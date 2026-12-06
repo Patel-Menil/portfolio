@@ -18,9 +18,9 @@ export const projects: Project[] = [
     tier: 'featured',
     status: 'Ongoing at Bavrix Labs',
     context: 'Origin project of Bavrix Labs — the Bavrix product line builds on this work.',
-    stack: ['Rust', 'Solidity', 'Gnosis Chain', 'ML-KEM-768', 'ML-DSA-65', 'X25519', 'ChaCha20-Poly1305', 'HKDF', 'Keccak-256'],
+    stack: ['Rust', 'Solidity', 'Gnosis Chain', 'X25519', 'ML-KEM-768', 'ML-DSA-65', 'AES-256-GCM', 'HKDF', 'Keccak-256'],
     highlights: [
-      'Encrypted AI-payload pipeline built on X25519, HKDF and ChaCha20-Poly1305, spanning 5 media types.',
+      'Hybrid encryption pipeline: classical X25519 plus post-quantum ML-KEM-768 key exchange, HKDF and AES-256-GCM, spanning 5 media types.',
       'Hardened with 2 NIST post-quantum standards: ML-KEM-768 (FIPS 203) key encapsulation and ML-DSA-65 (FIPS 204) digital signatures.',
       'Five integrity domains committed to a single Keccak-256 root and anchored on Gnosis Chain.',
       'Event-log anchoring instead of on-chain proof storage — full payloads never touch the chain.',
@@ -34,7 +34,7 @@ export const projects: Project[] = [
         { label: 'AI Application', detail: 'Client request' },
         { label: 'Secure Gateway', detail: 'Encrypted request path', tone: 'primary' },
         { label: 'Payload Processing', detail: '5 media types' },
-        { label: 'Encryption / Verification', detail: 'X25519 · HKDF · ChaCha20-Poly1305', tone: 'primary' },
+        { label: 'Hybrid Encryption', detail: 'X25519 + ML-KEM-768 · AES-256-GCM', tone: 'primary' },
         { label: 'Hash Generation', detail: '5 integrity domains' },
         { label: 'Merkle Root', detail: 'Single Keccak-256 root', tone: 'success' },
         { label: 'Gnosis Chain', detail: 'Event log + block timestamp', tone: 'success', async: true },
@@ -45,11 +45,11 @@ export const projects: Project[] = [
     implementation: [
       {
         title: 'Encrypted payload pipeline',
-        body: 'Each session establishes a shared secret through X25519 key agreement. HKDF derives purpose-specific symmetric keys from that secret, and ChaCha20-Poly1305 encrypts and authenticates payloads so that any tampering fails decryption. The pipeline handles five media types.',
+        body: 'Each session uses hybrid key establishment: a classical X25519 key agreement and a post-quantum ML-KEM-768 encapsulation each produce a shared secret, and HKDF combines them into purpose-specific symmetric keys. AES-256-GCM then encrypts and authenticates payloads, so any tampering fails decryption. The pipeline handles five media types.',
       },
       {
         title: 'Post-quantum hardening',
-        body: 'SealAPI is hardened with two NIST post-quantum standards. ML-KEM-768 (FIPS 203) is a lattice-based key-encapsulation mechanism for establishing shared secrets, and ML-DSA-65 (FIPS 204) is a lattice-based digital-signature scheme. Both use the parameter sets NIST places in security category 3.',
+        body: 'SealAPI is hardened with two NIST post-quantum standards. ML-KEM-768 (FIPS 203), a lattice-based key-encapsulation mechanism, is the post-quantum half of the hybrid key exchange, and ML-DSA-65 (FIPS 204) is a lattice-based digital-signature scheme. Both use the parameter sets NIST places in security category 3. Because the session keys depend on both X25519 and ML-KEM-768, an attacker has to break both to recover them.',
       },
       {
         title: 'Outcome-integrity model',
@@ -74,12 +74,16 @@ export const projects: Project[] = [
         body: 'Putting customer payloads or full proofs on a public chain would leak data and make cost scale with payload size. A single root keeps on-chain footprint constant and reveals nothing about the content.',
       },
       {
-        title: 'AEAD with ChaCha20-Poly1305',
-        body: 'Authenticated encryption gives confidentiality and integrity in one primitive, and ChaCha20 performs well in software without relying on AES hardware acceleration.',
+        title: 'Hybrid instead of post-quantum alone',
+        body: 'ML-KEM is new, while X25519 has years of public scrutiny behind it. Combining the two keeps payloads safe as long as either scheme holds, so a flaw found later in one of them cannot expose data on its own.',
+      },
+      {
+        title: 'AEAD with AES-256-GCM',
+        body: 'Authenticated encryption gives confidentiality and integrity in one primitive. A 256-bit key also keeps a wide security margin against quantum search attacks, which matches the post-quantum key exchange.',
       },
       {
         title: 'Separate key agreement from key derivation',
-        body: 'X25519 produces raw shared secrets; HKDF turns them into independent keys per purpose. Keys for different uses never share material directly.',
+        body: 'X25519 and ML-KEM-768 produce raw shared secrets; HKDF turns them into independent keys per purpose. Keys for different uses never share material directly.',
       },
       {
         title: 'Adopt post-quantum standards now',
@@ -99,12 +103,12 @@ export const projects: Project[] = [
         type: 'primitives',
         title: 'Cryptographic building blocks',
         items: [
-          { name: 'X25519', role: 'Key agreement', detail: 'Two parties derive a shared secret without ever sending it.' },
-          { name: 'HKDF', role: 'Key derivation', detail: 'Expands the shared secret into independent, purpose-bound keys.' },
-          { name: 'ChaCha20-Poly1305', role: 'Authenticated encryption', detail: 'Encrypts payloads and detects any modification.' },
-          { name: 'Keccak-256', role: 'Hashing', detail: 'Produces the integrity hashes and the anchored root.' },
-          { name: 'ML-KEM-768', role: 'Post-quantum KEM', detail: 'NIST FIPS 203. Lattice-based key encapsulation designed to resist quantum attacks.' },
+          { name: 'X25519', role: 'Classical key agreement', detail: 'Two parties derive a shared secret without ever sending it.' },
+          { name: 'ML-KEM-768', role: 'Post-quantum KEM', detail: 'NIST FIPS 203. The post-quantum half of the hybrid key exchange.' },
+          { name: 'HKDF', role: 'Key derivation', detail: 'Combines both shared secrets into independent, purpose-bound keys.' },
+          { name: 'AES-256-GCM', role: 'Authenticated encryption', detail: 'Encrypts payloads with 256-bit keys and detects any modification.' },
           { name: 'ML-DSA-65', role: 'Post-quantum signatures', detail: 'NIST FIPS 204. Lattice-based digital signatures designed to resist quantum forgery.' },
+          { name: 'Keccak-256', role: 'Hashing', detail: 'Produces the integrity hashes and the anchored root.' },
         ],
       },
       {
@@ -515,8 +519,8 @@ export const projects: Project[] = [
       'A farming assistant built as a Smart India Hackathon team project, using machine learning on weather and soil data to give crop-related insights.',
     category: 'AI · Agriculture · Unity',
     tier: 'other',
-    status: 'SIH 2025 · Top 10',
-    context: 'Smart India Hackathon 2025 — Top 10 with Team Khetify.',
+    status: 'SIH 2025 internal round · Top 10',
+    context: 'Top 10 in the college internal round of Smart India Hackathon 2025, with Team Khetify.',
     team: 'Team project',
     stack: ['Unity 6', 'C#', 'Random Forest', 'Weather API', 'SoilGrids API'],
     highlights: ['Random Forest crop and yield prediction', 'Six agricultural parameters', 'NPK calculator module in Unity'],
@@ -568,7 +572,7 @@ export const projects: Project[] = [
       },
     ],
     results: [
-      { value: 'Top 10', label: 'Smart India Hackathon 2025', kind: 'fact' },
+      { value: 'Top 10', label: 'SIH 2025 college internal round', kind: 'fact' },
       { value: '6', label: 'Agricultural input parameters', kind: 'fact' },
       { value: '2', label: 'External data APIs integrated', kind: 'fact' },
     ],

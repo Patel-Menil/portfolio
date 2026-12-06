@@ -9,7 +9,7 @@ const trajectory = ['Competitive Programming', 'Systems Engineering', 'AI Infras
 const signals = [
   { value: '2035', label: 'CodeChef peak · 5★' },
   { value: '1626', label: 'Codeforces peak · Expert' },
-  { value: 'Top 10', label: 'Smart India Hackathon 2025' },
+  { value: 'Top 10', label: 'SIH 2025 · College internal round' },
 ];
 
 const ease = [0.22, 1, 0.36, 1] as const;

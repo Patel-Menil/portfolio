@@ -45,9 +45,9 @@ export const platforms: Platform[] = [
 ];
 
 export const hackathon = {
-  title: 'Smart India Hackathon 2025',
+  title: 'Smart India Hackathon 2025 · College Internal Round',
   result: 'Top 10',
-  detail: 'Top 10 finish with Team Khetify — a farming assistant using Random Forest predictions on weather and soil data.',
+  detail: 'Top 10 in the college internal round of SIH 2025 with Team Khetify — a farming assistant using Random Forest predictions on weather and soil data.',
   projectSlug: 'khetify',
 };
 
