@@ -14,13 +14,14 @@ export const projects: Project[] = [
     title: 'SealAPI',
     tagline:
       'An AI security and outcome-integrity system that protects sensitive AI payloads and produces verifiable cryptographic evidence of generated results.',
-    category: 'AI Security · Cryptography · Blockchain',
+    category: 'AI Security · Post-Quantum Cryptography · Blockchain',
     tier: 'featured',
     status: 'Ongoing at Bavrix Labs',
     context: 'Origin project of Bavrix Labs — the Bavrix product line builds on this work.',
-    stack: ['Rust', 'Solidity', 'Gnosis Chain', 'X25519', 'HKDF', 'ChaCha20-Poly1305', 'Keccak-256'],
+    stack: ['Rust', 'Solidity', 'Gnosis Chain', 'ML-KEM-768', 'ML-DSA-65', 'X25519', 'ChaCha20-Poly1305', 'HKDF', 'Keccak-256'],
     highlights: [
       'Encrypted AI-payload pipeline built on X25519, HKDF and ChaCha20-Poly1305, spanning 5 media types.',
+      'Hardened with 2 NIST post-quantum standards: ML-KEM-768 (FIPS 203) key encapsulation and ML-DSA-65 (FIPS 204) digital signatures.',
       'Five integrity domains committed to a single Keccak-256 root and anchored on Gnosis Chain.',
       'Event-log anchoring instead of on-chain proof storage — full payloads never touch the chain.',
     ],
@@ -45,6 +46,10 @@ export const projects: Project[] = [
       {
         title: 'Encrypted payload pipeline',
         body: 'Each session establishes a shared secret through X25519 key agreement. HKDF derives purpose-specific symmetric keys from that secret, and ChaCha20-Poly1305 encrypts and authenticates payloads so that any tampering fails decryption. The pipeline handles five media types.',
+      },
+      {
+        title: 'Post-quantum hardening',
+        body: 'SealAPI is hardened with two NIST post-quantum standards. ML-KEM-768 (FIPS 203) is a lattice-based key-encapsulation mechanism for establishing shared secrets, and ML-DSA-65 (FIPS 204) is a lattice-based digital-signature scheme. Both use the parameter sets NIST places in security category 3.',
       },
       {
         title: 'Outcome-integrity model',
@@ -76,6 +81,10 @@ export const projects: Project[] = [
         title: 'Separate key agreement from key derivation',
         body: 'X25519 produces raw shared secrets; HKDF turns them into independent keys per purpose. Keys for different uses never share material directly.',
       },
+      {
+        title: 'Adopt post-quantum standards now',
+        body: 'Encrypted traffic can be recorded today and attacked later, once quantum computers can break elliptic-curve schemes such as X25519. NIST published ML-KEM and ML-DSA as FIPS 203 and FIPS 204 in 2024, so building them in now protects long-lived AI payloads against that harvest-now, decrypt-later risk.',
+      },
     ],
     results: [
       { value: '~40%', label: 'Lower gas through event-based anchoring', kind: 'target' },
@@ -94,6 +103,8 @@ export const projects: Project[] = [
           { name: 'HKDF', role: 'Key derivation', detail: 'Expands the shared secret into independent, purpose-bound keys.' },
           { name: 'ChaCha20-Poly1305', role: 'Authenticated encryption', detail: 'Encrypts payloads and detects any modification.' },
           { name: 'Keccak-256', role: 'Hashing', detail: 'Produces the integrity hashes and the anchored root.' },
+          { name: 'ML-KEM-768', role: 'Post-quantum KEM', detail: 'NIST FIPS 203. Lattice-based key encapsulation designed to resist quantum attacks.' },
+          { name: 'ML-DSA-65', role: 'Post-quantum signatures', detail: 'NIST FIPS 204. Lattice-based digital signatures designed to resist quantum forgery.' },
         ],
       },
       {

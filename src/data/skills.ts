@@ -53,6 +53,9 @@ export const skillGroups: SkillGroup[] = [
     title: 'Cryptography & Security',
     summary: 'Primitives for confidentiality and integrity.',
     skills: [
+      'Post-Quantum Cryptography',
+      'ML-KEM-768',
+      'ML-DSA-65',
       'X25519',
       'ChaCha20-Poly1305',
       'HKDF',
@@ -61,7 +64,7 @@ export const skillGroups: SkillGroup[] = [
       'Hash Integrity Verification',
       'Secure Data Processing',
     ],
-    evidence: 'SealAPI encrypted payload pipeline',
+    evidence: 'SealAPI encrypted payload pipeline and post-quantum hardening',
   },
   {
     id: 'ai',
